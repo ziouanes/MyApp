@@ -1,50 +1,72 @@
-# Welcome to your Expo app 👋
+# MyApp - Expo Router Navigation Demo
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native app built with Expo and Expo Router that demonstrates file-based navigation: a home screen, a profile page, nested settings screens, a dynamic route and custom "not found" screens.
 
-## Get started
+## Features
 
-1. Install dependencies
+- Home screen with links to the Profile and Settings screens
+- Profile screen with a link back to Home
+- Nested settings routes: a Settings screen that links to a Security Settings screen
+- Security Settings screen with toggles for biometric login and two-factor authentication (local UI state only)
+- Dynamic route `app/[user].tsx` that reads the `user` parameter from the URL and displays it
+- Custom "not found" screens with a link back to Home or a Go Back button
+- Stack navigator with a custom header style, and the splash screen kept visible until fonts are loaded
+- Themed text and view components with light and dark color schemes, and a Jest snapshot test for `ThemedText`
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+- React Native 0.76 with Expo SDK 52
+- Expo Router 4 (file-based routing)
+- React 18.3
+- TypeScript
+- Jest with `jest-expo`
 
-   ```bash
-    npx expo start
-   ```
+## Project Structure
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+.
+├── app/
+│   ├── _layout.tsx          # Root stack layout and splash screen handling
+│   ├── index.tsx            # Home screen
+│   ├── profile.tsx          # Profile screen
+│   ├── [user].tsx           # Dynamic user route
+│   ├── settings/
+│   │   ├── index.tsx        # Settings screen
+│   │   └── security.tsx     # Security settings (biometric and 2FA toggles)
+│   ├── not-found.tsx        # Not found screen with a Go Back button
+│   └── +not-found.tsx       # Expo Router fallback for unmatched routes
+├── components/              # Themed UI components and their tests
+├── constants/Colors.ts      # Light and dark color palettes
+├── hooks/                   # Color scheme and theme color hooks
+└── scripts/reset-project.js # Moves the starter code aside and creates a blank app directory
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Getting Started
 
-## Learn more
+### Prerequisites
 
-To learn more about developing your project with Expo, look at the following resources:
+- Node.js and npm
+- Expo Go on a phone, or an Android emulator / iOS simulator
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Install and run
 
-## Join the community
+```bash
+npm install
+npx expo start
+```
 
-Join our community of developers creating universal apps.
+From the Expo output you can open the app in Expo Go, an Android emulator, an iOS simulator or a web browser.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Available Scripts
+
+- `npm start`: start the Expo development server
+- `npm run android` / `npm run ios` / `npm run web`: start on a specific platform
+- `npm test`: run the Jest tests in watch mode
+- `npm run lint`: lint the project with `expo lint`
+- `npm run reset-project`: move the current app code aside and start from a blank `app` directory
+
+## Usage
+
+- Start on the Home screen and use **Go to Profile** or **Go to Settings**.
+- From Settings, open **Security Settings** to try the toggles.
+- Open a path such as `/john` (for example on web) to see the dynamic `[user]` route display the parameter.
